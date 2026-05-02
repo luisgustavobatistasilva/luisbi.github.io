@@ -1,0 +1,664 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Luis Gustavo · Analytics & Data Engineer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=DM+Sans:opsz,wght@9..40,300;9..40,400;9..40,500;9..40,600&family=DM+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+:root {
+  --ink: #0f1117; --ink-2: #2d3142; --ink-3: #6b7280;
+  --rule: #e5e7eb; --paper: #f9fafb; --surface: #ffffff;
+  --teal: #0d8f8a; --teal-lt: #e6f4f4; --teal-dk: #076e6a;
+  --navy: #1b3a5c; --gold: #c8963e; --gold-lt: #fdf5e8;
+  --sans: 'DM Sans', sans-serif; --serif: 'DM Serif Display', serif; --mono: 'DM Mono', monospace;
+}
+html { scroll-behavior: smooth; }
+body { font-family: var(--sans); background: var(--paper); color: var(--ink); line-height: 1.6; overflow-x: hidden; }
+::-webkit-scrollbar { width: 4px; }
+::-webkit-scrollbar-thumb { background: var(--teal); border-radius: 4px; }
+
+/* NAV */
+nav {
+  position: fixed; top: 0; left: 0; right: 0; z-index: 200;
+  background: rgba(249,250,251,0.93); backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--rule);
+  height: 62px; padding: 0 60px;
+  display: flex; align-items: center; justify-content: space-between;
+}
+.nav-brand { font-family: var(--serif); font-size: 1.05rem; color: var(--navy); text-decoration: none; }
+.nav-links { display: flex; gap: 32px; list-style: none; }
+.nav-links a { text-decoration: none; font-size: 0.78rem; font-weight: 500; letter-spacing: 0.1em; text-transform: uppercase; color: var(--ink-3); transition: color 0.2s; }
+.nav-links a:hover, .nav-links a.active { color: var(--teal); }
+
+/* HERO */
+#hero {
+  min-height: 100vh; padding: 120px 60px 80px;
+  display: grid; grid-template-columns: 1fr 420px; gap: 80px;
+  align-items: center; max-width: 1280px; margin: 0 auto;
+}
+.hero-eyebrow {
+  display: inline-flex; align-items: center; gap: 8px;
+  font-family: var(--mono); font-size: 0.72rem; color: var(--teal);
+  border: 1px solid currentColor; border-radius: 4px;
+  padding: 4px 10px; margin-bottom: 28px; letter-spacing: 0.05em;
+}
+h1 { font-family: var(--serif); font-size: clamp(3rem, 5vw, 4.6rem); color: var(--navy); line-height: 1.08; margin-bottom: 20px; }
+h1 em { font-style: italic; color: var(--teal); }
+.hero-lead { font-size: 1.05rem; color: var(--ink-3); font-weight: 300; line-height: 1.8; max-width: 520px; margin-bottom: 40px; }
+.hero-ctas { display: flex; gap: 12px; flex-wrap: wrap; }
+.btn {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 12px 24px; border-radius: 7px; font-weight: 500; font-size: 0.86rem;
+  cursor: pointer; text-decoration: none; transition: all 0.2s; border: none; font-family: var(--sans);
+}
+.btn-primary { background: var(--navy); color: #fff; }
+.btn-primary:hover { background: var(--teal); transform: translateY(-2px); box-shadow: 0 6px 20px rgba(13,143,138,0.3); }
+.btn-outline { background: transparent; color: var(--navy); border: 1.5px solid var(--navy); }
+.btn-outline:hover { background: var(--navy); color: #fff; transform: translateY(-2px); }
+
+.hero-cards { display: flex; flex-direction: column; gap: 14px; }
+.hcard {
+  background: var(--surface); border: 1px solid var(--rule); border-radius: 14px; padding: 20px 24px;
+  display: flex; align-items: center; gap: 18px;
+  transition: transform 0.25s, box-shadow 0.25s;
+  animation: slideIn 0.7s ease both;
+}
+.hcard:nth-child(1){animation-delay:.1s} .hcard:nth-child(2){animation-delay:.2s}
+.hcard:nth-child(3){animation-delay:.3s} .hcard:nth-child(4){animation-delay:.4s}
+.hcard:hover { transform: translateX(6px); box-shadow: 0 8px 28px rgba(0,0,0,0.08); }
+.hcard-icon { width: 44px; height: 44px; border-radius: 10px; display: flex; align-items: center; justify-content: center; font-size: 1.3rem; flex-shrink: 0; }
+.hcard-icon.t { background: var(--teal-lt); } .hcard-icon.n { background: #eef2ff; }
+.hcard-icon.g { background: var(--gold-lt); } .hcard-icon.r { background: #fef2f2; }
+.hcard-num { font-family: var(--serif); font-size: 1.7rem; color: var(--navy); line-height: 1; }
+.hcard-label { font-size: 0.78rem; color: var(--ink-3); margin-top: 2px; }
+
+/* SECTIONS */
+.sec { padding: 96px 60px; max-width: 1280px; margin: 0 auto; }
+.divider { border: none; border-top: 1px solid var(--rule); max-width: 1280px; margin: 0 auto; }
+.full-divider { border: none; border-top: 1px solid var(--rule); width: 100%; }
+.sec-label { font-family: var(--mono); font-size: 0.7rem; color: var(--teal); letter-spacing: 0.14em; text-transform: uppercase; margin-bottom: 10px; }
+.sec-title { font-family: var(--serif); font-size: clamp(2rem, 3.5vw, 2.8rem); color: var(--navy); line-height: 1.15; margin-bottom: 56px; }
+
+/* SOBRE */
+.about-grid { display: grid; grid-template-columns: 1.1fr 0.9fr; gap: 80px; align-items: start; }
+.about-text p { font-size: 0.97rem; line-height: 1.9; color: var(--ink-2); margin-bottom: 18px; }
+.about-text strong { color: var(--navy); font-weight: 600; }
+.stack-block { display: flex; flex-direction: column; gap: 20px; }
+.sg-label { font-family: var(--mono); font-size: 0.66rem; color: var(--ink-3); letter-spacing: 0.12em; text-transform: uppercase; margin-bottom: 8px; }
+.tags { display: flex; flex-wrap: wrap; gap: 8px; }
+.tag { font-size: 0.76rem; font-weight: 500; padding: 5px 13px; border-radius: 20px; background: #f0f4ff; color: var(--navy); border: 1px solid #d4daf5; }
+.tag.t { background: var(--teal-lt); color: var(--teal-dk); border-color: #b0d8d7; }
+.tag.g { background: var(--gold-lt); color: #9a7020; border-color: #e0c88a; }
+.tag.ai { background: #f5f0ff; color: #6d3fcf; border-color: #d4c4f5; }
+
+/* EXPERIÊNCIA */
+.exp-list { display: flex; flex-direction: column; }
+.exp-item {
+  display: grid; grid-template-columns: 190px 1fr; gap: 48px; padding: 44px 0;
+  border-bottom: 1px solid var(--rule);
+  opacity: 0; transform: translateY(24px);
+  transition: opacity 0.55s ease, transform 0.55s ease;
+}
+.exp-item.visible { opacity: 1; transform: none; }
+.exp-item:last-child { border-bottom: none; }
+.exp-left { text-align: right; padding-top: 6px; }
+.exp-period { font-family: var(--mono); font-size: 0.72rem; color: var(--teal); letter-spacing: 0.05em; display: block; margin-bottom: 10px; }
+.exp-co { font-weight: 600; font-size: 0.9rem; color: var(--navy); }
+.exp-loc { font-size: 0.76rem; color: var(--ink-3); margin-top: 4px; }
+.exp-role { font-family: var(--serif); font-size: 1.35rem; color: var(--ink); margin-bottom: 8px; line-height: 1.25; }
+.exp-badge { display: inline-block; font-family: var(--mono); font-size: 0.65rem; background: var(--teal-lt); color: var(--teal); border-radius: 4px; padding: 2px 8px; margin-bottom: 18px; letter-spacing: 0.04em; }
+.exp-bullets { list-style: none; display: flex; flex-direction: column; gap: 10px; }
+.exp-bullets li { display: flex; gap: 12px; font-size: 0.9rem; color: var(--ink-2); line-height: 1.65; }
+.exp-bullets li::before { content: '▸'; color: var(--teal); flex-shrink: 0; margin-top: 2px; }
+.exp-bullets li strong { color: var(--navy); font-weight: 600; }
+.impact { font-weight: 700; color: var(--teal-dk); }
+
+/* PROJETOS */
+.proj-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 28px; }
+.proj-card {
+  background: var(--surface); border: 1px solid var(--rule); border-radius: 16px; overflow: hidden;
+  opacity: 0; transform: translateY(24px);
+  transition: opacity 0.5s ease, transform 0.5s ease;
+}
+.proj-card.visible { opacity: 1; transform: none; }
+.proj-card:hover { transform: translateY(-6px); box-shadow: 0 20px 48px rgba(0,0,0,0.10); }
+
+.proj-thumb { height: 180px; position: relative; overflow: hidden; display: flex; align-items: center; justify-content: center; }
+.thumb-1 { background: linear-gradient(135deg,#1b3a5c,#0d8f8a); }
+.thumb-2 { background: linear-gradient(135deg,#1a1a2e,#0f3460); }
+.thumb-3 { background: linear-gradient(135deg,#076e6a,#0d8f8a); }
+.thumb-4 { background: linear-gradient(135deg,#2d3142,#4f5d75); }
+.thumb-5 { background: linear-gradient(135deg,#9a7020,#c8963e); }
+.thumb-6 { background: linear-gradient(135deg,#4c2fa0,#6d3fcf); }
+
+.mock { width: 82%; max-width: 260px; padding: 10px 12px; background: rgba(255,255,255,0.09); border-radius: 8px; border: 1px solid rgba(255,255,255,0.15); }
+.mock-header { display: flex; gap: 5px; margin-bottom: 9px; align-items: center; }
+.mock-dot { width: 6px; height: 6px; border-radius: 50%; background: rgba(255,255,255,0.4); }
+.mock-title-bar { flex: 1; height: 6px; border-radius: 3px; background: rgba(255,255,255,0.3); }
+.mock-kpis { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 5px; margin-bottom: 9px; }
+.mock-kpi { background: rgba(255,255,255,0.13); border-radius: 4px; padding: 5px 4px; text-align: center; }
+.mock-kpi-num { font-family: var(--mono); font-size: 0.65rem; color: rgba(255,255,255,0.9); font-weight: 500; }
+.mock-kpi-lbl { font-size: 0.45rem; color: rgba(255,255,255,0.5); margin-top: 2px; }
+.mock-chart { display: flex; align-items: flex-end; gap: 4px; height: 36px; }
+.mock-bar { flex: 1; border-radius: 3px 3px 0 0; background: rgba(255,255,255,0.3); }
+.mock-bar.hi { background: rgba(255,255,255,0.65); }
+.mock-table { display: flex; flex-direction: column; gap: 4px; }
+.mock-row { display: flex; gap: 4px; }
+.mock-cell { height: 5px; border-radius: 2px; background: rgba(255,255,255,0.22); }
+.mock-cell.w1{flex:2} .mock-cell.w2{flex:1} .mock-cell.w3{flex:1.5}
+.mock-cell.hi { background: rgba(255,255,255,0.5); }
+.proj-tool-badge { position: absolute; top: 12px; right: 12px; font-family: var(--mono); font-size: 0.62rem; background: rgba(0,0,0,0.4); color: rgba(255,255,255,0.9); padding: 3px 8px; border-radius: 4px; }
+
+.proj-body { padding: 22px 22px 24px; }
+.proj-tag { font-family: var(--mono); font-size: 0.65rem; color: var(--teal); letter-spacing: 0.08em; text-transform: uppercase; margin-bottom: 8px; }
+.proj-name { font-family: var(--serif); font-size: 1.12rem; color: var(--navy); margin-bottom: 10px; line-height: 1.3; }
+.proj-desc { font-size: 0.82rem; color: var(--ink-3); line-height: 1.7; margin-bottom: 18px; }
+.proj-link { font-size: 0.8rem; font-weight: 600; color: var(--teal); text-decoration: none; letter-spacing: 0.04em; display: inline-flex; align-items: center; gap: 6px; transition: gap 0.2s; }
+.proj-link:hover { gap: 10px; }
+
+/* CERTIFICAÇÕES */
+.cert-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 18px; }
+.cert-card { border: 1px solid var(--rule); border-radius: 12px; padding: 22px; display: flex; gap: 16px; align-items: flex-start; transition: border-color 0.2s, transform 0.2s, box-shadow 0.2s; }
+.cert-card:hover { border-color: var(--teal); transform: translateY(-3px); box-shadow: 0 8px 24px rgba(13,143,138,0.1); }
+.cert-card.featured { border-color: var(--teal); background: var(--teal-lt); }
+.cert-icon-wrap { width: 42px; height: 42px; border-radius: 10px; flex-shrink: 0; display: flex; align-items: center; justify-content: center; font-size: 1rem; }
+.cert-name { font-weight: 600; font-size: 0.88rem; color: var(--navy); margin-bottom: 4px; line-height: 1.35; }
+.cert-issuer { font-size: 0.75rem; color: var(--ink-3); }
+.cert-star { color: var(--gold); font-size: 0.76rem; margin-top: 6px; display: block; }
+
+/* CONTATO */
+.contact-cards { display: flex; justify-content: center; gap: 18px; flex-wrap: wrap; margin-bottom: 44px; }
+.ccard { background: var(--surface); border: 1px solid var(--rule); border-radius: 14px; padding: 26px 28px; text-align: center; text-decoration: none; color: inherit; transition: transform 0.25s, box-shadow 0.25s, border-color 0.25s; min-width: 190px; }
+.ccard:hover { transform: translateY(-4px); box-shadow: 0 12px 32px rgba(0,0,0,0.1); border-color: var(--teal); }
+.ccard-icon { font-size: 1.6rem; margin-bottom: 10px; }
+.ccard-label { font-size: 0.72rem; color: var(--ink-3); text-transform: uppercase; letter-spacing: 0.1em; font-family: var(--mono); margin-bottom: 4px; }
+.ccard-val { font-weight: 600; font-size: 0.88rem; color: var(--navy); }
+
+footer { background: var(--navy); color: rgba(255,255,255,0.45); text-align: center; padding: 28px; font-size: 0.78rem; font-family: var(--mono); letter-spacing: 0.06em; }
+footer span { color: var(--teal); }
+
+@keyframes fadeUp { from { opacity:0; transform:translateY(32px); } to { opacity:1; transform:none; } }
+@keyframes slideIn { from { opacity:0; transform:translateX(24px); } to { opacity:1; transform:none; } }
+.hero-left { animation: fadeUp 0.7s ease both; }
+.hero-cards { animation: slideIn 0.7s 0.1s ease both; }
+
+@media (max-width:900px) {
+  nav { padding: 0 20px; } .nav-links { gap: 16px; }
+  #hero { grid-template-columns: 1fr; padding: 110px 24px 60px; gap: 40px; }
+  .about-grid { grid-template-columns: 1fr; gap: 40px; }
+  .exp-item { grid-template-columns: 1fr; gap: 8px; } .exp-left { text-align: left; }
+  .proj-grid { grid-template-columns: 1fr 1fr; } .cert-grid { grid-template-columns: 1fr 1fr; }
+  .sec { padding: 72px 24px; }
+}
+@media (max-width:600px) {
+  .proj-grid, .cert-grid { grid-template-columns: 1fr; }
+  .nav-links { display: none; }
+}
+</style>
+</head>
+<body>
+
+<nav>
+  <a class="nav-brand" href="#hero">Luis Gustavo</a>
+  <ul class="nav-links">
+    <li><a href="#sobre">Sobre</a></li>
+    <li><a href="#experiencia">Experiência</a></li>
+    <li><a href="#projetos">Projetos</a></li>
+    <li><a href="#certificacoes">Certificações</a></li>
+    <li><a href="#contato">Contato</a></li>
+  </ul>
+</nav>
+
+<!-- HERO -->
+<section id="hero">
+  <div class="hero-left">
+    <div class="hero-eyebrow">Analytics · Data Engineering · BI · AI</div>
+    <h1>Dados que<br><em>geram</em><br>resultado.</h1>
+    <p class="hero-lead">
+      Mais de 12 anos transformando dados em decisões estratégicas de alto impacto.
+      Especialista em Databricks, Power BI e Engenharia de Dados em nuvem —
+      com resultados reais e mensuráveis para o negócio.
+    </p>
+    <div class="hero-ctas">
+      <a class="btn btn-primary" href="#projetos">Ver projetos</a>
+      <a class="btn btn-outline" href="#contato">Entre em contato</a>
+    </div>
+  </div>
+  <div class="hero-cards">
+    <div class="hcard">
+      <div class="hcard-icon t">📊</div>
+      <div><div class="hcard-num">12+</div><div class="hcard-label">Anos de experiência em dados &amp; BI</div></div>
+    </div>
+    <div class="hcard">
+      <div class="hcard-icon n">🏦</div>
+      <div><div class="hcard-num">R$ 17Bi</div><div class="hcard-label">Em vendas impactadas via KPIs (Porto)</div></div>
+    </div>
+    <div class="hcard">
+      <div class="hcard-icon g">🏢</div>
+      <div><div class="hcard-num">3.000+</div><div class="hcard-label">Agências do Bradesco impactadas</div></div>
+    </div>
+    <div class="hcard">
+      <div class="hcard-icon r">🎓</div>
+      <div><div class="hcard-num">1.000+</div><div class="hcard-label">Alunos formados em pós-graduação</div></div>
+    </div>
+  </div>
+</section>
+
+<hr class="full-divider">
+
+<!-- SOBRE -->
+<section id="sobre" class="sec">
+  <div class="sec-label">// sobre mim</div>
+  <div class="sec-title">Analytics Engineer.<br>Professor. Especialista em Dados.</div>
+  <div class="about-grid">
+    <div class="about-text">
+      <p>Sou um profissional apaixonado por dados com mais de <strong>12 anos de experiência</strong> no mercado de tecnologia, atuando em projetos internacionais de alta complexidade para grandes empresas como <strong>Porto (PortoBank), Bradesco, Danone, JBS/Seara e Azul Linhas Aéreas</strong>.</p>
+      <p>Minha especialidade está na interseção entre <strong>engenharia de dados e análise estratégica</strong> — construindo pipelines robustos em nuvem, modelando dados com Arquitetura Medalhão e entregando dashboards que transformam informação em vantagem competitiva real.</p>
+      <p>Além da atuação no mercado, sou <strong>professor de pós-graduação em Databricks, Power BI e SQL</strong>, com mais de 1.000 alunos formados. Acredito que compartilhar conhecimento é parte essencial do crescimento da comunidade de dados no Brasil.</p>
+      <p>Atualmente aplico tecnologias emergentes de IA — <strong>LLMs, MCP (Model Context Protocol) e AI Pipelines</strong> — no dia a dia analítico, unindo o stack moderno de dados com o que há de mais atual em inteligência artificial.</p>
+    </div>
+    <div class="stack-block">
+      <div>
+        <div class="sg-label">☁️ Cloud &amp; Plataformas</div>
+        <div class="tags">
+          <span class="tag t">Databricks</span><span class="tag t">Azure</span>
+          <span class="tag t">Microsoft Fabric</span><span class="tag t">Delta Lake</span><span class="tag t">Apache Spark</span>
+        </div>
+      </div>
+      <div>
+        <div class="sg-label">📊 BI &amp; Visualização</div>
+        <div class="tags">
+          <span class="tag">Power BI</span><span class="tag">DAX Avançado</span>
+          <span class="tag">Tableau</span><span class="tag">MicroStrategy</span><span class="tag">Pentaho</span>
+        </div>
+      </div>
+      <div>
+        <div class="sg-label">💻 Linguagens</div>
+        <div class="tags">
+          <span class="tag">Python</span><span class="tag">SQL</span>
+          <span class="tag">DAX</span><span class="tag">Power Query (M)</span><span class="tag">VBA</span>
+        </div>
+      </div>
+      <div>
+        <div class="sg-label">🤖 IA &amp; Tecnologias Emergentes</div>
+        <div class="tags">
+          <span class="tag ai">LLMs</span><span class="tag ai">MCP Protocol</span>
+          <span class="tag ai">AI Pipelines</span><span class="tag ai">Prompt Engineering</span>
+        </div>
+      </div>
+      <div>
+        <div class="sg-label">🗄️ Engenharia de Dados</div>
+        <div class="tags">
+          <span class="tag">Arquitetura Medalhão</span><span class="tag">ETL/ELT</span>
+          <span class="tag">SQL Server</span><span class="tag">PostgreSQL</span><span class="tag">Data Warehouse</span>
+        </div>
+      </div>
+      <div>
+        <div class="sg-label">🌐 Idiomas</div>
+        <div class="tags">
+          <span class="tag g">Português Nativo</span><span class="tag g">Inglês B2</span><span class="tag">Espanhol Intermediário</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="full-divider">
+
+<!-- EXPERIÊNCIA -->
+<div id="experiencia" style="background:var(--surface)">
+<section class="sec">
+  <div class="sec-label">// trajetória</div>
+  <div class="sec-title">Experiência Profissional</div>
+  <div class="exp-list">
+
+    <div class="exp-item">
+      <div class="exp-left">
+        <span class="exp-period">Nov 2024 – Presente</span>
+        <div class="exp-co">Porto (PortoBank)</div>
+        <div class="exp-loc">São Paulo, SP</div>
+      </div>
+      <div class="exp-right">
+        <div class="exp-role">Analista de Analytics e Insights Sênior</div>
+        <span class="exp-badge">Power BI · Databricks · SQL · LLMs · MCP</span>
+        <ul class="exp-bullets">
+          <li>Criação dos KPIs do novo sistema de consórcios — contribuindo para <strong class="impact">R$ 17 bilhões em vendas (+30% vs. ano anterior</strong>, que já era recorde histórico da empresa).</li>
+          <li>Dashboards em <strong>Power BI</strong> que aceleraram a tomada de decisão da área comercial com acesso em tempo real às métricas do produto.</li>
+          <li>Notebooks no <strong>Databricks</strong> (Delta Lake + Apache Spark) para processamento e transformação de dados em escala na nuvem.</li>
+          <li>Aplicação de tecnologias emergentes de IA: <strong>LLMs, MCP (Model Context Protocol)</strong>, AI Pipelines e automações analíticas com Prompt Engineering.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="exp-item">
+      <div class="exp-left">
+        <span class="exp-period">Nov 2019 – Nov 2024</span>
+        <div class="exp-co">YSSY &amp; Co / Dimensão TI</div>
+        <div class="exp-loc">Barueri, SP · 5 anos</div>
+      </div>
+      <div class="exp-right">
+        <div class="exp-role">Business Intelligence Specialist</div>
+        <span class="exp-badge">Databricks · Fabric · Power BI · Python · SQL Server</span>
+        <ul class="exp-bullets">
+          <li><strong>Bradesco (Riscos):</strong> dashboards de controle integrado que impactaram <strong class="impact">+3.000 agências</strong> do banco, acelerando o acesso à informação e a tomada de decisão em escala nacional.</li>
+          <li><strong>Danone (EDP &amp; Datahub):</strong> arquitetura Medalhão em nuvem com Databricks e Microsoft Fabric — Delta Lake, pipelines de ingestão e modelagem dimensional.</li>
+          <li><strong>JBS/Seara (S&amp;OP) e EMS (MicroStrategy):</strong> soluções end-to-end de planejamento e BI com Python, SQL Server e DAX avançado.</li>
+          <li>Ponto focal técnico de BI da consultoria — POCs, definição de arquitetura e boas práticas para grandes clientes Enterprise.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="exp-item">
+      <div class="exp-left">
+        <span class="exp-period">Jun 2018 – Presente</span>
+        <div class="exp-co">Yto Nihon Treinamentos</div>
+        <div class="exp-loc">São Paulo, SP · 8 anos</div>
+      </div>
+      <div class="exp-right">
+        <div class="exp-role">Professor de Pós-Graduação — Databricks, Power BI &amp; SQL</div>
+        <span class="exp-badge">Databricks · Power BI · SQL Server · Pentaho</span>
+        <ul class="exp-bullets">
+          <li>Professor titular de <strong>Databricks, Power BI, SQL Server e Pentaho</strong> em cursos de pós-graduação, livres e treinamentos InCompany.</li>
+          <li>Mais de <strong class="impact">1.000 alunos formados</strong> com metodologia baseada em cases reais do mercado de dados.</li>
+          <li>Criação de material didático, definição de grades curriculares e participação no conselho acadêmico da escola.</li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="exp-item">
+      <div class="exp-left">
+        <span class="exp-period">Ago 2014 – Ago 2019</span>
+        <div class="exp-co">Azul Linhas Aéreas</div>
+        <div class="exp-loc">Alphaville, SP · 5 anos</div>
+      </div>
+      <div class="exp-right">
+        <div class="exp-role">BI Jr. Analyst / Assistente de Soluções / Estagiário de TI</div>
+        <span class="exp-badge">Power BI · Tableau · SQL · VBA</span>
+        <ul class="exp-bullets">
+          <li>Participação em projetos de alto impacto: <strong>expansão dos voos internacionais da Azul</strong> e implantação do novo sistema de vendas da <strong>Azul Viagens</strong>.</li>
+          <li>Dashboards em Power BI e Tableau, queries SQL avançadas, macros VBA e planilhas com conexão ao banco ODS.</li>
+          <li>Key User em projetos ágeis (Scrum/Kanban), colaborando na definição de escopo, backlogs e entrega de valor para o negócio.</li>
+        </ul>
+      </div>
+    </div>
+
+  </div>
+</section>
+</div>
+
+<hr class="full-divider">
+
+<!-- PROJETOS -->
+<section id="projetos" class="sec">
+  <div class="sec-label">// portfólio</div>
+  <div class="sec-title">Projetos &amp; Dashboards</div>
+  <div class="proj-grid">
+
+    <div class="proj-card">
+      <div class="proj-thumb thumb-1">
+        <div style="width:82%;max-width:260px;padding:10px 12px;background:rgba(255,255,255,0.09);border-radius:8px;border:1px solid rgba(255,255,255,0.15)">
+          <div class="mock-header"><div class="mock-dot"></div><div class="mock-dot"></div><div class="mock-title-bar"></div></div>
+          <div class="mock-kpis">
+            <div class="mock-kpi"><div class="mock-kpi-num">75</div><div class="mock-kpi-lbl">PASSED</div></div>
+            <div class="mock-kpi"><div class="mock-kpi-num">8</div><div class="mock-kpi-lbl">SETUP</div></div>
+            <div class="mock-kpi"><div class="mock-kpi-num">42</div><div class="mock-kpi-lbl">PENDING</div></div>
+          </div>
+          <div class="mock-chart">
+            <div class="mock-bar" style="height:55%"></div><div class="mock-bar hi" style="height:80%"></div>
+            <div class="mock-bar" style="height:40%"></div><div class="mock-bar hi" style="height:90%"></div>
+            <div class="mock-bar" style="height:60%"></div><div class="mock-bar" style="height:35%"></div><div class="mock-bar hi" style="height:70%"></div>
+          </div>
+        </div>
+        <span class="proj-tool-badge">Power BI</span>
+      </div>
+      <div class="proj-body">
+        <div class="proj-tag">Gestão de Tarefas</div>
+        <div class="proj-name">Tasks Dashboard — Homologação</div>
+        <p class="proj-desc">Painel de acompanhamento de homologação integrado ao Project, monitorando testes, finanças e contabilidade em tempo real com visão de status por cenário.</p>
+        <a href="#" class="proj-link">Ver dashboard →</a>
+      </div>
+    </div>
+
+    <div class="proj-card">
+      <div class="proj-thumb thumb-2">
+        <div style="width:82%;max-width:260px;padding:10px 12px;background:rgba(255,255,255,0.09);border-radius:8px;border:1px solid rgba(255,255,255,0.15)">
+          <div class="mock-header"><div class="mock-dot"></div><div class="mock-dot"></div><div class="mock-title-bar"></div></div>
+          <div class="mock-kpis">
+            <div class="mock-kpi"><div class="mock-kpi-num">2.45Bi</div><div class="mock-kpi-lbl">DOTAÇÃO</div></div>
+            <div class="mock-kpi"><div class="mock-kpi-num">2.64Bi</div><div class="mock-kpi-lbl">ATUAL</div></div>
+            <div class="mock-kpi"><div class="mock-kpi-num">182Mi</div><div class="mock-kpi-lbl">DELTA</div></div>
+          </div>
+          <div class="mock-chart">
+            <div class="mock-bar" style="height:50%"></div><div class="mock-bar hi" style="height:75%"></div>
+            <div class="mock-bar" style="height:65%"></div><div class="mock-bar hi" style="height:95%"></div>
+            <div class="mock-bar" style="height:45%"></div><div class="mock-bar" style="height:80%"></div>
+          </div>
+        </div>
+        <span class="proj-tool-badge">Power BI</span>
+      </div>
+      <div class="proj-body">
+        <div class="proj-tag">Finanças Corporativas</div>
+        <div class="proj-name">Dashboard de Custos Gerencial</div>
+        <p class="proj-desc">Gerenciamento de custos com temas Dark/Light, gráficos adaptativos por perfil de usuário e drill-down por centro de custo — dotação vs. atualizado.</p>
+        <a href="#" class="proj-link">Ver dashboard →</a>
+      </div>
+    </div>
+
+    <div class="proj-card">
+      <div class="proj-thumb thumb-3">
+        <div style="width:82%;max-width:260px;padding:10px 12px;background:rgba(255,255,255,0.09);border-radius:8px;border:1px solid rgba(255,255,255,0.15)">
+          <div class="mock-header"><div class="mock-dot"></div><div class="mock-dot"></div><div class="mock-title-bar"></div></div>
+          <div class="mock-kpis">
+            <div class="mock-kpi"><div class="mock-kpi-num">23.5Mi</div><div class="mock-kpi-lbl">LIQUIDEZ</div></div>
+            <div class="mock-kpi"><div class="mock-kpi-num">428</div><div class="mock-kpi-lbl">EMPRESAS</div></div>
+            <div class="mock-kpi"><div class="mock-kpi-num">74</div><div class="mock-kpi-lbl">SCORE</div></div>
+          </div>
+          <div class="mock-table">
+            <div class="mock-row"><div class="mock-cell w1 hi"></div><div class="mock-cell w2"></div><div class="mock-cell w3 hi"></div></div>
+            <div class="mock-row"><div class="mock-cell w1"></div><div class="mock-cell w2 hi"></div><div class="mock-cell w3"></div></div>
+            <div class="mock-row"><div class="mock-cell w1 hi"></div><div class="mock-cell w2"></div><div class="mock-cell w3 hi"></div></div>
+            <div class="mock-row"><div class="mock-cell w1"></div><div class="mock-cell w2 hi"></div><div class="mock-cell w3"></div></div>
+          </div>
+        </div>
+        <span class="proj-tool-badge">Power BI · B3</span>
+      </div>
+      <div class="proj-body">
+        <div class="proj-tag">Mercado Financeiro · Hackathon</div>
+        <div class="proj-name">B3 Perfil Investidor — Ranking de Ações</div>
+        <p class="proj-desc">Desenvolvido em Hackathon com dados públicos da B3. IA aplicada para ranquear ações por perfil de investidor conforme valuation, rentabilidade e endividamento.</p>
+        <a href="#" class="proj-link">Baixar arquivo →</a>
+      </div>
+    </div>
+
+    <div class="proj-card">
+      <div class="proj-thumb thumb-4">
+        <div style="width:82%;max-width:260px;padding:10px 12px;background:rgba(255,255,255,0.09);border-radius:8px;border:1px solid rgba(255,255,255,0.15)">
+          <div class="mock-header"><div class="mock-dot"></div><div class="mock-dot"></div><div class="mock-title-bar"></div></div>
+          <div class="mock-kpis">
+            <div class="mock-kpi"><div class="mock-kpi-num">98%</div><div class="mock-kpi-lbl">FORECAST</div></div>
+            <div class="mock-kpi"><div class="mock-kpi-num">12Ton</div><div class="mock-kpi-lbl">PRODUÇÃO</div></div>
+            <div class="mock-kpi"><div class="mock-kpi-num">14</div><div class="mock-kpi-lbl">SKUs</div></div>
+          </div>
+          <div class="mock-chart">
+            <div class="mock-bar hi" style="height:90%"></div><div class="mock-bar" style="height:60%"></div>
+            <div class="mock-bar hi" style="height:75%"></div><div class="mock-bar" style="height:50%"></div>
+            <div class="mock-bar hi" style="height:85%"></div><div class="mock-bar" style="height:40%"></div><div class="mock-bar" style="height:70%"></div>
+          </div>
+        </div>
+        <span class="proj-tool-badge">Power BI · Python</span>
+      </div>
+      <div class="proj-body">
+        <div class="proj-tag">Supply Chain · Planejamento</div>
+        <div class="proj-name">S&amp;OP Dashboard — JBS/Seara</div>
+        <p class="proj-desc">Solução de planejamento integrado de vendas e operações — forecast de produção, análise de SKUs e acompanhamento de metas por canal para uma das maiores empresas de alimentos do mundo.</p>
+        <a href="#" class="proj-link">Ver projeto →</a>
+      </div>
+    </div>
+
+    <div class="proj-card">
+      <div class="proj-thumb thumb-5">
+        <div style="width:82%;max-width:260px;padding:10px 12px;background:rgba(255,255,255,0.09);border-radius:8px;border:1px solid rgba(255,255,255,0.15)">
+          <div class="mock-header"><div class="mock-dot"></div><div class="mock-dot"></div><div class="mock-title-bar"></div></div>
+          <div class="mock-kpis">
+            <div class="mock-kpi"><div class="mock-kpi-num">3k+</div><div class="mock-kpi-lbl">AGÊNCIAS</div></div>
+            <div class="mock-kpi"><div class="mock-kpi-num">DCIR</div><div class="mock-kpi-lbl">SISTEMA</div></div>
+            <div class="mock-kpi"><div class="mock-kpi-num">↓18%</div><div class="mock-kpi-lbl">RISCO</div></div>
+          </div>
+          <div class="mock-chart">
+            <div class="mock-bar" style="height:70%"></div><div class="mock-bar hi" style="height:45%"></div>
+            <div class="mock-bar" style="height:80%"></div><div class="mock-bar hi" style="height:35%"></div>
+            <div class="mock-bar" style="height:60%"></div><div class="mock-bar hi" style="height:55%"></div>
+          </div>
+        </div>
+        <span class="proj-tool-badge">Power BI · SQL Server</span>
+      </div>
+      <div class="proj-body">
+        <div class="proj-tag">Risco · Bancário · Enterprise</div>
+        <div class="proj-name">Controle Integrado de Riscos — Bradesco</div>
+        <p class="proj-desc">Dashboard DCIR implementado para o Bradesco com impacto em +3.000 agências. Modelagem dimensional e KPIs de exposição ao risco — acelerando a decisão em escala nacional.</p>
+        <a href="#" class="proj-link">Ver projeto →</a>
+      </div>
+    </div>
+
+    <div class="proj-card">
+      <div class="proj-thumb thumb-6">
+        <div style="width:82%;max-width:260px;padding:10px 12px;background:rgba(255,255,255,0.09);border-radius:8px;border:1px solid rgba(255,255,255,0.15)">
+          <div class="mock-header"><div class="mock-dot"></div><div class="mock-dot"></div><div class="mock-title-bar"></div></div>
+          <div class="mock-kpis">
+            <div class="mock-kpi"><div class="mock-kpi-num">LLM</div><div class="mock-kpi-lbl">ENGINE</div></div>
+            <div class="mock-kpi"><div class="mock-kpi-num">MCP</div><div class="mock-kpi-lbl">PROTOCOL</div></div>
+            <div class="mock-kpi"><div class="mock-kpi-num">96%</div><div class="mock-kpi-lbl">ACCURACY</div></div>
+          </div>
+          <div class="mock-table">
+            <div class="mock-row"><div class="mock-cell w1 hi"></div><div class="mock-cell w2 hi"></div><div class="mock-cell w3"></div></div>
+            <div class="mock-row"><div class="mock-cell w1"></div><div class="mock-cell w2 hi"></div><div class="mock-cell w3 hi"></div></div>
+            <div class="mock-row"><div class="mock-cell w1 hi"></div><div class="mock-cell w2"></div><div class="mock-cell w3 hi"></div></div>
+          </div>
+        </div>
+        <span class="proj-tool-badge">Python · LLMs · MCP</span>
+      </div>
+      <div class="proj-body">
+        <div class="proj-tag">Inteligência Artificial · Dados</div>
+        <div class="proj-name">AI Analytics Pipeline com LLMs &amp; MCP</div>
+        <p class="proj-desc">Pipeline analítico inteligente usando LLMs e Model Context Protocol para automação de insights, geração de relatórios e consultas em linguagem natural sobre dados corporativos.</p>
+        <a href="#" class="proj-link">Ver projeto →</a>
+      </div>
+    </div>
+
+  </div>
+</section>
+
+<hr class="full-divider">
+
+<!-- CERTIFICAÇÕES -->
+<div id="certificacoes" style="background:var(--surface)">
+<section class="sec">
+  <div class="sec-label">// credenciais</div>
+  <div class="sec-title">Certificações</div>
+  <div class="cert-grid">
+    <div class="cert-card featured">
+      <div class="cert-icon-wrap" style="background:#ff3621;color:#fff;font-weight:700;font-family:var(--mono);font-size:0.9rem">DB</div>
+      <div><div class="cert-name">Databricks Certified<br>Data Analyst Associate</div><div class="cert-issuer">Databricks</div><span class="cert-star">★★★★★ Certificação de Destaque</span></div>
+    </div>
+    <div class="cert-card featured">
+      <div class="cert-icon-wrap" style="background:#ff3621;color:#fff;font-weight:700;font-family:var(--mono);font-size:0.9rem">DB</div>
+      <div><div class="cert-name">Databricks Certified<br>Data Engineer Associate</div><div class="cert-issuer">Databricks</div><span class="cert-star">★★★★★ Certificação de Destaque</span></div>
+    </div>
+    <div class="cert-card featured">
+      <div class="cert-icon-wrap" style="background:#0078d4;color:#fff;font-weight:700;font-family:var(--mono);font-size:0.9rem">PL</div>
+      <div><div class="cert-name">Data Analyst Associate<br>PL-300 — Power BI</div><div class="cert-issuer">Microsoft</div><span class="cert-star">★★★★★ Certificação de Destaque</span></div>
+    </div>
+    <div class="cert-card">
+      <div class="cert-icon-wrap" style="background:var(--teal-lt)">🔷</div>
+      <div><div class="cert-name">Databricks Fundamentals</div><div class="cert-issuer">Databricks Academy</div></div>
+    </div>
+    <div class="cert-card">
+      <div class="cert-icon-wrap" style="background:#fef3c7">📐</div>
+      <div><div class="cert-name">Estatística e Probabilidade</div><div class="cert-issuer">Universidade de São Paulo (USP)</div></div>
+    </div>
+    <div class="cert-card">
+      <div class="cert-icon-wrap" style="background:#f5f0ff">🎨</div>
+      <div><div class="cert-name">Business Intelligence &amp; UX</div><div class="cert-issuer">FIAP</div></div>
+    </div>
+    <div class="cert-card">
+      <div class="cert-icon-wrap" style="background:#dcfce7;font-size:0.9rem;font-weight:700;font-family:var(--mono);color:#166534">XL</div>
+      <div><div class="cert-name">MOS: Microsoft Office Excel 2010</div><div class="cert-issuer">Microsoft · 77-882</div></div>
+    </div>
+    <div class="cert-card">
+      <div class="cert-icon-wrap" style="background:#fef2f2">🎓</div>
+      <div><div class="cert-name">Pós-Graduação em Machine Learning Engineering</div><div class="cert-issuer">FIAP · 2024–2025</div></div>
+    </div>
+    <div class="cert-card">
+      <div class="cert-icon-wrap" style="background:#f5f0ff">🤖</div>
+      <div><div class="cert-name">AI Pipelines &amp; LLM Applications</div><div class="cert-issuer">Formação Contínua · 2025</div></div>
+    </div>
+  </div>
+</section>
+</div>
+
+<hr class="full-divider">
+
+<!-- CONTATO -->
+<section id="contato" class="sec" style="text-align:center">
+  <div class="sec-label" style="text-align:center">// vamos conversar</div>
+  <div class="sec-title" style="margin-bottom:12px">Pronto para o<br><em style="font-family:var(--serif);font-style:italic;color:var(--teal)">próximo nível?</em></div>
+  <p style="font-size:1rem;color:var(--ink-3);margin-bottom:52px;font-weight:300">Aberto a novas oportunidades, projetos e colaborações em dados, BI e engenharia.</p>
+  <div class="contact-cards">
+    <a class="ccard" href="mailto:luis.gustavo.batista.silva@gmail.com">
+      <div class="ccard-icon">✉️</div>
+      <div class="ccard-label">E-mail</div>
+      <div class="ccard-val" style="font-size:0.78rem">luis.gustavo.batista.silva@gmail.com</div>
+    </a>
+    <a class="ccard" href="https://linkedin.com/in/luisbi" target="_blank">
+      <div class="ccard-icon">🔗</div>
+      <div class="ccard-label">LinkedIn</div>
+      <div class="ccard-val">linkedin.com/in/luisbi</div>
+    </a>
+    <a class="ccard" href="tel:+5511940559339">
+      <div class="ccard-icon">📞</div>
+      <div class="ccard-label">Telefone</div>
+      <div class="ccard-val">(11) 94055-9339</div>
+    </a>
+    <a class="ccard" href="#">
+      <div class="ccard-icon">📍</div>
+      <div class="ccard-label">Localização</div>
+      <div class="ccard-val">Barueri – SP / Grande SP</div>
+    </a>
+  </div>
+  <a class="btn btn-primary" href="mailto:luis.gustavo.batista.silva@gmail.com" style="font-size:0.95rem;padding:14px 32px">
+    Enviar mensagem →
+  </a>
+</section>
+
+<footer>
+  <span>Luis Gustavo</span> · Analytics &amp; Data Engineering · Barueri, SP · 2025
+</footer>
+
+<script>
+  // Scroll reveal
+  const io = new IntersectionObserver((entries) => {
+    entries.forEach((e, i) => {
+      if (e.isIntersecting) {
+        setTimeout(() => e.target.classList.add('visible'), i * 90);
+        io.unobserve(e.target);
+      }
+    });
+  }, { threshold: 0.1 });
+  document.querySelectorAll('.exp-item, .proj-card').forEach(el => io.observe(el));
+
+  // Active nav
+  const navAs = document.querySelectorAll('.nav-links a');
+  const allSecs = document.querySelectorAll('section[id], div[id]');
+  window.addEventListener('scroll', () => {
+    let cur = '';
+    allSecs.forEach(s => { if (window.scrollY >= s.offsetTop - 130) cur = s.id; });
+    navAs.forEach(a => {
+      a.classList.toggle('active', a.getAttribute('href') === '#' + cur);
+    });
+  });
+</script>
+</body>
+</html>
